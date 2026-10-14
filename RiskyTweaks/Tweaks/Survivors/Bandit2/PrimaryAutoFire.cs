@@ -87,7 +87,7 @@ namespace RiskyTweaks.Tweaks.Survivors.Bandit2
                 ReadConfig(config);
 
                 RoR2Application.onLoad += OnLoad;
-                On.RoR2.UI.SkillIcon.Update += SkillIcon_Update;
+                On.RoR2.UI.SkillIcon.LateUpdate += SkillIcon_LateUpdate;
                 FireSelectManager.FireModeActions += FireModeAction;
             }
 
@@ -110,7 +110,7 @@ namespace RiskyTweaks.Tweaks.Survivors.Bandit2
                 targetBodyIndex = BodyCatalog.FindBodyIndex("Bandit2Body");
             }
 
-            private static void SkillIcon_Update(On.RoR2.UI.SkillIcon.orig_Update orig, RoR2.UI.SkillIcon self)
+            private static void SkillIcon_LateUpdate(On.RoR2.UI.SkillIcon.orig_LateUpdate orig, RoR2.UI.SkillIcon self)
             {
                 orig(self);
                 if (Enabled.Value && self.targetSkill && self.targetSkillSlot == SkillSlot.Primary)

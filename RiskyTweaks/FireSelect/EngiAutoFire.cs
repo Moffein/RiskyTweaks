@@ -27,7 +27,7 @@ namespace RiskyTweaks.FireSelect
         {
             ReadConfig(config);
             RoR2Application.onLoad += OnLoad;
-            On.RoR2.UI.SkillIcon.Update += SkillIcon_Update;
+            On.RoR2.UI.SkillIcon.LateUpdate += SkillIcon_LateUpdate;
             FireSelectManager.FireModeActions += FireModeAction;
 
             IL.EntityStates.Engi.EngiWeapon.ChargeGrenades.OnEnter += ChargeGrenades_OnEnter;
@@ -81,7 +81,7 @@ namespace RiskyTweaks.FireSelect
             }
         }
 
-        private static void SkillIcon_Update(On.RoR2.UI.SkillIcon.orig_Update orig, RoR2.UI.SkillIcon self)
+        private static void SkillIcon_LateUpdate(On.RoR2.UI.SkillIcon.orig_LateUpdate orig, RoR2.UI.SkillIcon self)
         {
             orig(self);
             if (Enabled.Value && self.targetSkill && self.targetSkillSlot == SkillSlot.Primary)

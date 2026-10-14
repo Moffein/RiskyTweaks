@@ -30,9 +30,24 @@ namespace RiskyTweaks.FireSelect
         {
             ReadConfig(config);
             RoR2Application.onLoad += OnLoad;
-            On.RoR2.UI.SkillIcon.Update += SkillIcon_Update;
+            On.RoR2.UI.SkillIcon.LateUpdate += SkillIcon_LateUpdate;
             FireSelectManager.FireModeActions += FireModeAction;
             IL.EntityStates.Captain.Weapon.ChargeCaptainShotgun.FixedUpdate += ChargeCaptainShotgun_FixedUpdate;
+        }
+
+        private static void SkillIcon_LateUpdate(On.RoR2.UI.SkillIcon.orig_LateUpdate orig, RoR2.UI.SkillIcon self)
+        {
+            orig(self);
+            if (Enabled.Value && self.targetSkill && self.targetSkillSlot == SkillSlot.Primary)
+            {
+                if (self.targetSkill.characterBody.bodyIndex == targetBodyIndex
+                && (targetSkills.Contains(self.targetSkill.skillDef)))
+                {
+                    self.stockText.gameObject.SetActive(true);
+                    self.stockText.fontSize = 12f;
+                    self.stockText.SetText(currentfireMode.ToString());
+                }
+            }
         }
 
         private static void ChargeCaptainShotgun_FixedUpdate(MonoMod.Cil.ILContext il)
@@ -118,21 +133,6 @@ namespace RiskyTweaks.FireSelect
         private static void Enabled_SettingChanged(object sender, EventArgs e)
         {
             if (!Enabled.Value) currentfireMode = CaptainFireMode.Default;
-        }
-
-        private static void SkillIcon_Update(On.RoR2.UI.SkillIcon.orig_Update orig, RoR2.UI.SkillIcon self)
-        {
-            orig(self);
-            if (Enabled.Value && self.targetSkill && self.targetSkillSlot == SkillSlot.Primary)
-            {
-                if (self.targetSkill.characterBody.bodyIndex == targetBodyIndex
-                && (targetSkills.Contains(self.targetSkill.skillDef)))
-                {
-                    self.stockText.gameObject.SetActive(true);
-                    self.stockText.fontSize = 12f;
-                    self.stockText.SetText(currentfireMode.ToString());
-                }
-            }
         }
 
         private static void OnLoad()
