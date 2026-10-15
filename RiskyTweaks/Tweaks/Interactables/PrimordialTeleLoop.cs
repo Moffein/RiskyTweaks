@@ -32,7 +32,10 @@ namespace RiskyTweaks.Tweaks.Interactables
 
         private void IdleToActive_OnExit(On.EntityStates.LunarTeleporter.IdleToActive.orig_OnExit orig, EntityStates.LunarTeleporter.IdleToActive self)
         {
-            if (ModCompat.RiskyArtifactsCompat.IsPrimacyActive())
+            SceneDef sd = SceneCatalog.GetSceneDefForCurrentScene();
+            bool isUltima = sd && sd.baseSceneName == "ultima";
+
+            if (ModCompat.RiskyArtifactsCompat.IsPrimacyActive() || sd)
             {
                 orig(self);
                 return;
@@ -94,6 +97,13 @@ namespace RiskyTweaks.Tweaks.Interactables
         {
             public void Start()
             {
+                SceneDef sd = SceneCatalog.GetSceneDefForCurrentScene();
+                if (sd && sd.baseSceneName == "ultima")
+                {
+                    Destroy(this);
+                    return;
+                }
+
                 if (ModCompat.RiskyArtifactsCompat.IsPrimacyActive())
                 {
                     Destroy(this);
