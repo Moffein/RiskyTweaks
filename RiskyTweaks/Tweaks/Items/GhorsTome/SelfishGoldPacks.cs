@@ -23,7 +23,7 @@ namespace RiskyTweaks.Tweaks.Items.GhorsTome
 
         private void MoneyPickup_OnTriggerStay(On.RoR2.MoneyPickup.orig_OnTriggerStay orig, MoneyPickup self, UnityEngine.Collider other)
         {
-            if (self.baseObject.name == "BonusMoneyPack(Clone)") //Only modify Tome, in case any other mod wants to add MoneyPickups
+            if (self.baseObject && self.baseObject.name == "BonusMoneyPack(Clone)") //Only modify Tome, in case any other mod wants to add MoneyPickups
             {
                 if (NetworkServer.active && self.alive)
                 {
@@ -43,7 +43,7 @@ namespace RiskyTweaks.Tweaks.Items.GhorsTome
                             self.alive = false;
                             Vector3 position = self.transform.position;
 
-                            cb.master.GiveMoney((uint)self.goldReward);
+                            cb.master.GiveMoney((uint)self.goldReward, false);
                             if (self.pickupEffectPrefab)
                             {
                                 EffectManager.SimpleEffect(self.pickupEffectPrefab, position, Quaternion.identity, true);
