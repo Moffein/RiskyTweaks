@@ -32,7 +32,9 @@ namespace RiskyTweaks.Tweaks.Items
 
         private void PrimarySkillShurikenBehavior_FireShuriken(On.RoR2.PrimarySkillShurikenBehavior.orig_FireShuriken orig, PrimarySkillShurikenBehavior self)
         {
-            Ray aimRay = self.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = self.GetCameraAimRay();
+            ref Ray aimRay = ref aimRayInfo.ray;
+
             FireProjectileInfo fpi = new FireProjectileInfo
             {
                 projectilePrefab = self.projectilePrefab,

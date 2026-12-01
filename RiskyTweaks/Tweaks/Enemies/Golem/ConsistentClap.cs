@@ -17,10 +17,10 @@ namespace RiskyTweaks.Tweaks.Enemies.Golem
         protected override void ApplyChanges()
         {
             SneedUtils.SetAddressableEntityStateField("RoR2/Base/Golem/EntityStates.GolemMonster.ClapState.asset", "damageCoefficient", "1.5");
-            IL.EntityStates.GolemMonster.ClapState.FixedUpdate += ClapState_FixedUpdate;
+            IL.EntityStates.GolemMonster.ClapState.DoAttack += ChangeClapFalloff;
         }
 
-        private void ClapState_FixedUpdate(ILContext il)
+        private void ChangeClapFalloff(ILContext il)
         {
             ILCursor c = new ILCursor(il);
             if (c.TryGotoNext(

@@ -19,14 +19,14 @@ namespace RiskyTweaks.Tweaks.Survivors.Toolbot
         protected override void ApplyChanges()
         {
             //Not the best place to hook.
-            On.EntityStates.Toolbot.FireGrenadeLauncher.ModifyProjectileAimRay += FireGrenadeLauncher_ModifyProjectileAimRay;
+            On.EntityStates.Toolbot.FireGrenadeLauncher.ModifyProjectileAimRayInfo += FireGrenadeLauncher_ModifyProjectileAimRayInfo;
         }
 
-        private Ray FireGrenadeLauncher_ModifyProjectileAimRay(On.EntityStates.Toolbot.FireGrenadeLauncher.orig_ModifyProjectileAimRay orig, EntityStates.Toolbot.FireGrenadeLauncher self, Ray aimRay)
+        private void FireGrenadeLauncher_ModifyProjectileAimRayInfo(On.EntityStates.Toolbot.FireGrenadeLauncher.orig_ModifyProjectileAimRayInfo orig, EntityStates.Toolbot.FireGrenadeLauncher self, ref InputBankTest.AimRayInfo aimRayInfo)
         {
             if (self.characterBody && self.characterBody.inventory)
             {
-                int icbmCount = self.characterBody.inventory.GetItemCount(DLC1Content.Items.MoreMissile);
+                int icbmCount = self.characterBody.inventory.GetItemCountEffective(DLC1Content.Items.MoreMissile);
                 int stackCount = icbmCount - 1;
 
                 if (icbmCount > 0)
@@ -36,6 +36,7 @@ namespace RiskyTweaks.Tweaks.Survivors.Toolbot
 
                     self.damageCoefficient *= damageMult;
 
+                    Ray aimRay = aimRayInfo.ray;
 
                     Vector3 rhs = Vector3.Cross(Vector3.up, aimRay.direction);
                     Vector3 axis = Vector3.Cross(aimRay.direction, rhs);
@@ -68,7 +69,7 @@ namespace RiskyTweaks.Tweaks.Survivors.Toolbot
                 }
             }
 
-            return orig(self, aimRay);
+            orig(self, ref aimRayInfo);
         }
     }
 }
