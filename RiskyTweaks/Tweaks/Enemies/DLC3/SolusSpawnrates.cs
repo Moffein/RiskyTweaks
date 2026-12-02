@@ -5,11 +5,11 @@ namespace RiskyTweaks.Tweaks.Enemies.DLC3
 {
     public class SolusSpawnrates : TweakBase<SolusSpawnrates>
     {
-        public override string ConfigCategoryString => "Enenemies - DLC3";
+        public override string ConfigCategoryString => "Enemies - DLC3";
 
-        public override string ConfigOptionName => "Fix spawncosts.";
+        public override string ConfigOptionName => "Adjust Spawncosts.";
 
-        public override string ConfigDescriptionString => "Fix spawncosts for most DLC3 enemies being set too low.";
+        public override string ConfigDescriptionString => "Adjusts the spawncosts of some DLC3 enemies.";
 
         protected override void ApplyChanges()
         {
